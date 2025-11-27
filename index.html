@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flix Z1 - Innovación en tus manos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables y reset */
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #f5f5f7;
+            --accent: #0071e3;
+            --accent-hover: #0077ed;
+            --text: #1d1d1f;
+            --text-light: #86868b;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --radius: 18px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 0 5%;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav li {
+            margin: 0 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        nav a:hover:after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 20px;
+        }
+
+        .header-actions a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .header-actions a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+            padding: 150px 20px 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 980px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .hero h2 {
+            font-size: 32px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .hero p {
+            font-size: 24px;
+            max-width: 680px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            border-radius: 980px;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: pointer;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--white);
+            box-shadow: 0 4px 14px rgba(0, 113, 227, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 113, 227, 0.5);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            max-width: 900px;
+            margin: 80px auto 0;
+            position: relative;
+            z-index: 2;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.3));
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        /* Features Section */
+        .features {
+            padding: 120px 20px;
+            background-color: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 80px;
+            color: var(--primary);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 40px 30px;
+            border-radius: var(--radius);
+            background-color: var(--secondary);
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 25px;
+            color: var(--accent);
+        }
+
+        .feature-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .feature-desc {
+            font-size: 17px;
+            color: var(--text-light);
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 100px 20px;
+            background-color: var(--secondary);
+        }
+
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .gallery-item {
+            border-radius: var(--radius);
+            overflow: hidden;
+            position: relative;
+            height: 450px;
+            box-shadow: var(--shadow);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: var(--white);
+            padding: 30px 20px 20px;
+            transform: translateY(10px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Specs Section */
+        .specs {
+            padding: 120px 20px;
+            background-color: var(--white);
+        }
+
+        .specs-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .specs-image {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .specs-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .specs-list {
+            list-style: none;
+        }
+
+        .specs-list li {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--secondary);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .spec-name {
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .spec-value {
+            color: var(--text-light);
+            text-align: right;
+        }
+
+        /* Colors Section */
+        .colors {
+            padding: 100px 20px;
+            background-color: var(--secondary);
+            text-align: center;
+        }
+
+        .colors-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .color-option {
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .color-option:hover {
+            transform: translateY(-10px);
+        }
+
+        .color-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            border: 4px solid transparent;
+            transition: var(--transition);
+        }
+
+        .color-option.active .color-circle {
+            border-color: var(--accent);
+        }
+
+        .color-name {
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 120px 20px;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
+                url('https://images.unsplash.com/photo-1605236453806-6ff36851218e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1964&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 24px;
+            max-width: 600px;
+            margin: 0 auto 50px;
+            opacity: 0.9;
+        }
+
+        .price {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+
+        .price span {
+            font-size: 20px;
+            font-weight: 500;
+            opacity: 0.8;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--text-light);
+            padding: 60px 20px 30px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            text-decoration: none;
+            color: var(--text-light);
+            transition: var(--transition);
+            font-size: 14px;
+        }
+
+        .footer-column a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .hero h2 {
+                font-size: 28px;
+            }
+
+            .section-title {
+                font-size: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 0 20px;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .hero {
+                padding: 130px 20px 80px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero h2 {
+                font-size: 24px;
+            }
+
+            .hero p {
+                font-size: 20px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 280px;
+            }
+
+            .specs-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .colors-container {
+                gap: 20px;
+            }
+
+            .color-circle {
+                width: 80px;
+                height: 80px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-container {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">
+            <i class="fas fa-mobile-alt"></i>
+            Flix Z1
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#features">Características</a></li>
+                <li><a href="#gallery">Galería</a></li>
+                <li><a href="#specs">Especificaciones</a></li>
+                <li><a href="#colors">Colores</a></li>
+                <li><a href="#cta">Comprar</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a href="#"><i class="fas fa-search"></i></a>
+            <a href="#"><i class="fas fa-shopping-bag"></i></a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Flix Z1</h1>
+            <h2>Innovación en tus manos</h2>
+            <p>Diseño revolucionario. Rendimiento excepcional. Experiencia única.</p>
+            <div class="hero-buttons">
+                <a href="#cta" class="btn btn-primary">
+                    <i class="fas fa-shopping-cart"></i>
+                    Comprar ahora
+                </a>
+                <a href="#features" class="btn btn-secondary">
+                    <i class="fas fa-play-circle"></i>
+                    Ver video
+                </a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://i.imgur.com/9Jz9Q2p.png" alt="Flix Z1">
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">Características destacadas</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-tv"></i></div>
+                <h3 class="feature-title">Pantalla Dynamic AMOLED</h3>
+                <p class="feature-desc">6.7 pulgadas con tasa de refresco de 120Hz y HDR10+ para colores vibrantes y
+                    movimiento fluido.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                <h3 class="feature-title">Rendimiento extremo</h3>
+                <p class="feature-desc">Procesador Flix A15 Bionic con 8 núcleos y 6GB de RAM para un rendimiento sin
+                    igual.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-camera"></i></div>
+                <h3 class="feature-title">Sistema de cámara profesional</h3>
+                <p class="feature-desc">Triple cámara de 108MP con zoom óptico 10x y estabilización inteligente.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-battery-full"></i></div>
+                <h3 class="feature-title">Batería de larga duración</h3>
+                <p class="feature-desc">5000 mAh con carga rápida de 65W y carga inalámbrica de 15W.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-tint"></i></div>
+                <h3 class="feature-title">Resistente al agua</h3>
+                <p class="feature-desc">Clasificación IP68, resistente a inmersiones hasta 1.5 metros durante 30
+                    minutos.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-wifi"></i></div>
+                <h3 class="feature-title">5G ultrarrápido</h3>
+                <p class="feature-desc">Conectividad 5G con velocidades de descarga de hasta 2.5 Gbps.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <h2 class="section-title">Galería</h2>
+        <div class="gallery-container">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1822&q=80"
+                    alt="Flix Z1 frontal">
+                <div class="gallery-overlay">
+                    <h3>Diseño frontal</h3>
+                    <p>Pantalla infinita con notch mínimo</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80"
+                    alt="Flix Z1 trasera">
+                <div class="gallery-overlay">
+                    <h3>Vista trasera</h3>
+                    <p>Cámaras organizadas elegantemente</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1887&q=80"
+                    alt="Flix Z1 perfil">
+                <div class="gallery-overlay">
+                    <h3>Perfil delgado</h3>
+                    <p>Solo 7.8mm de grosor</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specs Section -->
+    <section class="specs" id="specs">
+        <h2 class="section-title">Especificaciones técnicas</h2>
+        <div class="specs-container">
+            <div class="specs-image">
+                <img src="https://images.unsplash.com/photo-1605236453806-6ff36851218e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1964&q=80"
+                    alt="Especificaciones Flix Z1">
+            </div>
+            <div class="specs-content">
+                <ul class="specs-list">
+                    <li>
+                        <span class="spec-name">Pantalla</span>
+                        <span class="spec-value">6.7" Dynamic AMOLED 2X<br>120Hz, HDR10+</span>
+                    </li>
+                    <li>
+                        <span class="spec-name">Procesador</span>
+                        <span class="spec-value">Flix A15 Bionic<br>5nm, 8 núcleos</span>
+                    </li>
+                    <li>
+                        <span class="spec-name">Memoria</span>
+                        <span class="spec-value">6GB RAM<br>128GB/256GB/512GB</span>
+                    </li>
+                    <li>
+                        <span class="spec-name">Cámara principal</span>
+                        <span class="spec-value">108MP + 12MP + 12MP<br>Zoom óptico 10x</span>
+                    </li>
+                    <li>
+                        <span class="spec-name">Cámara frontal</span>
+                        <span class="spec-value">32MP con TrueDepth<br>Modo retrato 4K</span>
+                    </li>
+                    <li>
+                        <span class="spec-name">Batería</span>
+                        <span class="spec-value">5000 mAh<br>Carga rápida 65W</span>
+                    </li>
+                    <li>
+                        <span class="spec-name">Conectividad</span>
+                        <span class="spec-value">5G, Wi-Fi 6E<br>Bluetooth 5.3</span>
+                    </li>
+                    <li>
+                        <span class="spec-name">Sistema operativo</span>
+                        <span class="spec-value">FlixOS 16<br>Actualizaciones por 4 años</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Colors Section -->
+    <section class="colors" id="colors">
+        <h2 class="section-title">Elige tu color</h2>
+        <div class="colors-container">
+            <div class="color-option active">
+                <div class="color-circle" style="background: linear-gradient(135deg, #1a1a1a, #333333);"></div>
+                <div class="color-name">Negro Espacial</div>
+            </div>
+            <div class="color-option">
+                <div class="color-circle" style="background: linear-gradient(135deg, #f5f5f7, #d2d2d7);"></div>
+                <div class="color-name">Blanco Nube</div>
+            </div>
+            <div class="color-option">
+                <div class="color-circle" style="background: linear-gradient(135deg, #0071e3, #5ac8fa);"></div>
+                <div class="color-name">Azul Océano</div>
+            </div>
+            <div class="color-option">
+                <div class="color-circle" style="background: linear-gradient(135deg, #a2aaad, #d1d5d8);"></div>
+                <div class="color-name">Gris Plata</div>
+            </div>
+            <div class="color-option">
+                <div class="color-circle" style="background: linear-gradient(135deg, #ff2d55, #ff6b9d);"></div>
+                <div class="color-name">Rojo Pasión</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="cta">
+        <h2>Consigue tu Flix Z1 hoy</h2>
+        <p>Elige el color y almacenamiento que mejor se adapte a tus necesidades.</p>
+        <div class="price">$999<span> desde</span></div>
+        <a href="#" class="btn btn-primary">
+            <i class="fas fa-shopping-cart"></i>
+            Comprar ahora
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Productos</h3>
+                <ul>
+                    <li><a href="#">Flix Z1</a></li>
+                    <li><a href="#">Flix Z1 Pro</a></li>
+                    <li><a href="#">Flix Z1 Max</a></li>
+                    <li><a href="#">Accesorios</a></li>
+                    <li><a href="#">Comparar modelos</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Servicios</h3>
+                <ul>
+                    <li><a href="#">Flix Music</a></li>
+                    <li><a href="#">Flix Cloud</a></li>
+                    <li><a href="#">Flix Pay</a></li>
+                    <li><a href="#">Flix Care</a></li>
+                    <li><a href="#">Soporte</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Empresa</h3>
+                <ul>
+                    <li><a href="#">Acerca de Flix</a></li>
+                    <li><a href="#">Trabaja con nosotros</a></li>
+                    <li><a href="#">Responsabilidad corporativa</a></li>
+                    <li><a href="#">Inversores</a></li>
+                    <li><a href="#">Sostenibilidad</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Dónde comprar</h3>
+                <ul>
+                    <li><a href="#">Encuentra un distribuidor</a></li>
+                    <li><a href="#">Flix Store Online</a></li>
+                    <li><a href="#">Socios comerciales</a></li>
+                    <li><a href="#">Estado del pedido</a></li>
+                </ul>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>Copyright © 2023 Flix Inc. Todos los derechos reservados.</p>
+            <p>España | Español</p>
+        </div>
+    </footer>
+
+    <script>
+        // Cambio de colores
+        document.querySelectorAll('.color-option').forEach(option => {
+            option.addEventListener('click', function () {
+                document.querySelectorAll('.color-option').forEach(opt => {
+                    opt.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+
+        // Animación del header al hacer scroll
+        window.addEventListener('scroll', function () {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // Animación de elementos al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observar elementos para animación
+        document.querySelectorAll('.feature-card, .gallery-item, .specs-container > *').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>
